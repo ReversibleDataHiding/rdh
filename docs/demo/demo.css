@@ -30,8 +30,18 @@
 #rdh-demo figure { width: auto; max-width: none; margin: 0; text-align: left; }
 #rdh-demo canvas { display: block; width: 100%; height: auto; border-radius: 0.2rem; background: var(--md-code-bg-color); }
 #rdh-demo figcaption { max-width: none; margin: 0.35rem 0 0; font-style: normal; color: inherit; }
-#rdh-demo .key { display: inline-block; width: 0.6rem; height: 0.6rem; margin: 0 0.15rem 0 0.4rem; border-radius: 0.1rem; }
 #rdh-demo .up { background: rgb(255 176 64); }
 #rdh-demo .down { background: rgb(86 180 255); }
 #rdh-demo [data-ref="extracted-text"] { max-height: 14rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; padding: 0.7rem; margin: 0 0 1.2rem; background: var(--md-code-bg-color); border-radius: 0.2rem; }
 @media (max-width: 30rem) { #rdh-demo .images { grid-template-columns: minmax(0, 1fr); } }
+#rdh-demo [data-ref="results"] { scroll-margin-top: 5rem; }
+#rdh-demo [data-ref="extracted-text"] { font: inherit; font-size: 0.95rem; border-inline-start: 0.2rem solid var(--md-primary-fg-color); }
+#rdh-demo [data-ref="send"] { padding: 0.9rem; margin-bottom: 1.2rem; border: 1px solid var(--md-default-fg-color--lightest); border-radius: 0.3rem; }
+#rdh-demo [data-ref="send"] p { margin: 0.35rem 0; }
+#rdh-demo [data-ref="send"] .actions { margin: 0.7rem 0; }
+#rdh-demo [data-ref="share-status"]:empty { display: none; }
+#rdh-demo .images { margin-bottom: 1rem; }
+#rdh-demo [data-ref="recovery"] { scroll-margin-top: 5rem; }
+#rdh-demo [data-ref="recovered-psnr"] { font-size: 1.25rem; color: var(--md-typeset-a-color); }
+#rdh-demo [data-ref="send"] { margin-top: 1rem; }
+#rdh-demo [data-ref="recover-status"]:empty { display: none; }

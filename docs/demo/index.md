@@ -4,10 +4,13 @@ hide:
   - toc
 ---
 
-# Demo
+# Send a message in an image
 
-Hide data in an image, then get back both the data and the exact original. Your images stay on
-your device: everything runs in your browser.
+Try sending a meeting spot to a friend. Choose a photo or use the sample, write a message,
+then send the marked PNG as a **file**. Your friend can open it here to read the message
+and recover the original grayscale image.
+
+Everything runs in your browser. Anyone with the PNG can extract the message.
 
 <link rel="stylesheet" href="demo.css">
 <div id="rdh-demo">
@@ -15,8 +18,8 @@ your device: everything runs in your browser.
 <fieldset>
 <legend>What do you want to do?</legend>
 <div class="choices">
-<label><input type="radio" name="mode" value="hide" checked> Hide data in an image</label>
-<label><input type="radio" name="mode" value="reveal"> Extract data from a marked image</label>
+<label><input type="radio" name="mode" value="hide" checked> Hide a message</label>
+<label><input type="radio" name="mode" value="reveal"> Receive a PNG</label>
 </div>
 </fieldset>
 <div class="controls">
@@ -28,7 +31,7 @@ your device: everything runs in your browser.
 <fieldset data-mode="reveal" hidden>
 <label class="label" for="demo-marked">Marked image</label>
 <input type="file" id="demo-marked" data-ref="marked-file" accept=".png,.tif,.tiff,.bmp">
-<p class="hint">Use the PNG file exactly as it was downloaded, and the method that made it.</p>
+<p class="hint">Choose the PNG your friend sent, then select Extract. If you opened their link, the method is already selected.</p>
 </fieldset>
 <fieldset>
 <label class="label" for="demo-method">Method</label>
@@ -50,36 +53,61 @@ your device: everything runs in your browser.
 </fieldset>
 <fieldset data-ref="message-row">
 <label class="label" for="demo-message">Message</label>
-<textarea id="demo-message" data-ref="message" rows="3">The original image comes back bit for bit.</textarea>
+<textarea id="demo-message" data-ref="message" rows="3">Meet me by the fountain at 6 🌳</textarea>
 </fieldset>
 <fieldset data-ref="share-row" hidden>
 <label class="label" for="demo-share">Share of the capacity to fill</label>
 <input type="range" id="demo-share" data-ref="share" min="1" max="100" value="50"> <output for="demo-share" data-ref="share-value">50%</output>
 </fieldset>
 <div class="actions">
-<button type="submit" class="md-button md-button--primary" data-ref="run" disabled>Hide and recover</button>
+<button type="submit" class="md-button md-button--primary" data-ref="run" disabled>Hide</button>
 <p data-ref="status" role="status"></p>
 </div>
 </form>
-<section data-ref="results" aria-label="Result" hidden>
-<p data-ref="verdict"></p>
-<div data-ref="extracted" hidden>
-<span class="label">Hidden data</span>
-<pre data-ref="extracted-text"></pre>
+<section data-ref="results" aria-label="Result" tabindex="-1" hidden>
+<div data-ref="comparison">
+<div class="images">
+<figure><canvas data-ref="original" role="img" aria-label="Original image"></canvas><figcaption>Original image</figcaption></figure>
+<figure><canvas data-ref="marked" role="img" aria-label="Stego image"></canvas><figcaption>Stego image with hidden data</figcaption></figure>
 </div>
 <dl data-ref="facts">
 <div><dt>Hidden data</dt><dd data-ref="fact-bits"></dd></div>
-<div><dt>PSNR</dt><dd data-ref="fact-psnr"></dd></div>
+<div><dt>PSNR (original vs. stego)</dt><dd data-ref="fact-psnr"></dd></div>
 <div><dt>Changed</dt><dd data-ref="fact-changed"></dd></div>
 <div><dt>Largest change</dt><dd data-ref="fact-largest"></dd></div>
 </dl>
-<div class="images">
-<figure data-ref="figure-original"><canvas data-ref="original" role="img" aria-label="Original image"></canvas><figcaption>Original</figcaption></figure>
-<figure><canvas data-ref="marked" role="img" aria-label="Marked image"></canvas><figcaption>Marked, with the hidden data</figcaption></figure>
-<figure data-ref="figure-changes"><canvas data-ref="changes" role="img" aria-label="Map of changed pixels"></canvas><figcaption>Changed pixels: <span class="key up"></span>brighter <span class="key down"></span>darker</figcaption></figure>
-<figure><canvas data-ref="restored" role="img" aria-label="Restored image"></canvas><figcaption>Restored from the marked image</figcaption></figure>
+<div class="actions">
+<button type="button" class="md-button md-button--primary" data-ref="recover">Recover</button>
+<span class="hint" role="status" data-ref="recover-status">Read the hidden data and restore the original from the stego PNG.</span>
 </div>
-<p><a class="md-button" data-ref="download" hidden>Download the marked image</a></p>
+</div>
+<div data-ref="recovery" tabindex="-1" hidden>
+<div data-ref="extracted" hidden>
+<span class="label" data-ref="extracted-label">Recovered message</span>
+<pre data-ref="extracted-text" dir="auto"></pre>
+</div>
+<div class="images">
+<figure data-ref="received-figure"><canvas data-ref="received" role="img" aria-label="Received stego image"></canvas><figcaption>Received stego image</figcaption></figure>
+<figure><canvas data-ref="restored" role="img" aria-label="Recovered original image"></canvas><figcaption>Recovered original image</figcaption></figure>
+</div>
+<div data-ref="verification" hidden>
+<span class="label">PSNR (original vs. recovered)</span>
+<strong data-ref="recovered-psnr"></strong>
+<p data-ref="verdict"></p>
+</div>
+</div>
+<div data-ref="send" hidden>
+<span class="label">Send the PNG to a friend</span>
+<p>Send it as a file or document. Sharing as a photo can erase the message.</p>
+<div class="actions">
+<button type="button" class="md-button md-button--primary" data-ref="send-file" hidden>Share PNG</button>
+<a class="md-button" data-ref="download">Download PNG</a>
+<button type="button" class="link" data-ref="copy-link">Copy recipient link</button>
+</div>
+<p class="hint">Include the <a data-ref="recipient" target="_blank" rel="noopener">recipient link</a> with the file. It selects <strong data-ref="recipient-method"></strong> and contains no image or message.</p>
+<p class="hint">Try it yourself by downloading the PNG and opening the link in a new tab.</p>
+<p role="status" data-ref="share-status"></p>
+</div>
 </section>
 <noscript><p>The demo needs JavaScript.</p></noscript>
 </div>
@@ -89,7 +117,7 @@ your device: everything runs in your browser.
 
 - Send or store the marked image only as the original PNG file. Many messaging apps and social
   networks recompress images, which destroys the hidden data and the original.
-- The data is hidden but not encrypted. Anyone with this page can extract it.
+- Messages are not encrypted. Avoid sharing sensitive information.
 - Colour images are converted to grayscale and large ones are reduced first. The image you get
   back is identical to that converted image.
-- The page loads Python from the jsDelivr network. Your images and messages are not sent anywhere.
+- The page loads Python from the jsDelivr network. The demo processes your files locally. You choose whether to share the PNG.

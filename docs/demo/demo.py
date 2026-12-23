@@ -60,25 +60,26 @@ def hide(method, message, share):
         payload = message.encode("utf-8")
     marked = method.embed(cover, payload)
 
-    # Read it back from the file, as a recipient would.
     rdh.io.write("marked.png", marked)
-    extracted, restored = method.extract(rdh.io.read("marked.png"))
     change = marked.astype(np.int16) - cover
     psnr = rdh.metrics.psnr(cover, marked)
     with open("marked.png", "rb") as file:
         png = file.read()
     return {
         "marked": _pixels(marked),
-        "restored": _pixels(restored),
         "png": png,
         "bits": 8 * len(payload),
         "rate": rdh.metrics.bits_per_pixel(8 * len(payload), cover),
         "psnr": None if psnr == float("inf") else psnr,
         "changed": int(np.count_nonzero(change)),
         "largest": int(np.abs(change).max()),
-        "different": int(np.count_nonzero(restored != cover)),
-        "payloadMatches": extracted == payload,
     }
+
+
+def recover(method):
+    """Read the shared PNG and compare its recovered pixels with the input."""
+    original = covers["current"]
+    return _extract(method, rdh.io.read("marked.png"), original)
 
 
 def reveal(method, data):
@@ -86,17 +87,24 @@ def reveal(method, data):
     with open("received", "wb") as file:
         file.write(data)
     marked = rdh.io.read("received")
+    return {**_extract(method, marked), "marked": _pixels(marked)}
+
+
+def _extract(method, marked, original=None):
     payload, restored = METHODS[method].extract(marked)
     try:
         message = payload.decode("utf-8")
     except UnicodeDecodeError:
         message = None
-    return {
-        "marked": _pixels(marked),
+    result = {
         "restored": _pixels(restored),
         "message": message,
         "bytes": len(payload),
     }
+    if original is not None:
+        result["identical"] = np.array_equal(original, restored)
+        result["psnr"] = rdh.metrics.psnr(original, restored)
+    return result
 
 
 def call(name, *arguments):

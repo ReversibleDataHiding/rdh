@@ -39,7 +39,12 @@ def test_hide_and_reveal(call, method):
     loaded = call("load", encoded(Image.fromarray(COVER)))["value"]
     assert loaded["pixels"] == COVER.tobytes() and loaded["changes"] == []
     hidden = call("hide", method, "Grüße", 0)["value"]
-    assert hidden["different"] == 0 and hidden["payloadMatches"]
+    assert "restored" not in hidden and "message" not in hidden
+    assert np.isfinite(hidden["psnr"])
+    recovered = call("recover", method)["value"]
+    assert recovered["message"] == "Grüße"
+    assert recovered["restored"]["pixels"] == COVER.tobytes()
+    assert recovered["identical"] and recovered["psnr"] == np.inf
     assert hidden["bits"] == 8 * len("Grüße".encode())
     revealed = call("reveal", method, hidden["png"])["value"]
     assert revealed["message"] == "Grüße"
@@ -47,7 +52,21 @@ def test_hide_and_reveal(call, method):
 
     filled = call("hide", method, None, 1.0)["value"]
     assert filled["bits"] == call("capacity", method)["value"] // 8 * 8
-    assert filled["different"] == 0
+    recovered = call("recover", method)["value"]
+    assert recovered["identical"] and recovered["bytes"] == filled["bits"] // 8
+
+
+def test_recovery_compares_the_png_with_the_original(call):
+    method = "HistogramShifting"
+    call("load", encoded(Image.fromarray(COVER)))
+    call("hide", method, "first", 0)
+    first_png = Path("marked.png").read_bytes()
+    call("load", encoded(Image.fromarray(np.flipud(COVER))))
+    call("hide", method, "second", 0)
+    Path("marked.png").write_bytes(first_png)
+    recovered = call("recover", method)["value"]
+    assert recovered["message"] == "first"
+    assert not recovered["identical"] and np.isfinite(recovered["psnr"])
 
 
 def test_other_images_are_converted(call):

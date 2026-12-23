@@ -2,11 +2,15 @@
 
 ## Install
 
-```
-pip install rdh
+These examples use the development version. PyPI release 0.0.1 only includes
+histogram shifting. With Python 3.10 or later, run this from the root of the
+source checkout that contains these docs (`pyproject.toml` and `docs/`).
+
+```sh
+python -m pip install .
 ```
 
-This needs Python 3.10 or later. To compute SSIM as well, use `pip install "rdh[ssim]"`.
+For SSIM, use `python -m pip install ".[ssim]"` instead.
 
 ## Read an image
 

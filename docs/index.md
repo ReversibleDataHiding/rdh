@@ -4,8 +4,16 @@
 **exact** original image, bit for bit. It provides tested implementations of classic
 methods, meant as baselines for research.
 
-```
-pip install rdh
+[Try the browser demo](demo/index.md){ .md-button .md-button--primary }
+[Quick start](quickstart.md){ .md-button }
+
+## Try histogram shifting
+
+The published release (0.0.1) includes histogram shifting. For all four methods
+and the metrics in these docs, follow the [source installation steps](quickstart.md#install).
+
+```sh
+python -m pip install rdh
 ```
 
 ```python
@@ -34,6 +42,3 @@ assert payload == b"hello" and np.array_equal(restored, cover)
 
 The library works on 8-bit grayscale images in PNG, TIFF or BMP files. It hides data but
 does not encrypt it: anyone with the library can extract the payload.
-
-Try the [demo in your browser](demo/index.md), or start with the
-[quick start](quickstart.md).
