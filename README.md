@@ -4,6 +4,10 @@ A small, well-tested Python library for reversible data hiding in 8-bit grayscal
 
 **Status:** early development. Histogram shifting (Ni et al., 2006) is implemented; three more methods are planned. The interface may still change.
 
+```
+pip install rdh
+```
+
 ```python
 import numpy as np
 import rdh
@@ -22,4 +26,4 @@ assert np.array_equal(restored, cover)  # bit-exact recovery
 
 Recovery is exact only if the marked image is stored losslessly. Saving it as JPEG, resizing it or cropping it destroys both the payload and the original.
 
-License: Apache 2.0
+License: [Apache 2.0](https://github.com/ReversibleDataHiding/rdh/blob/main/LICENSE)

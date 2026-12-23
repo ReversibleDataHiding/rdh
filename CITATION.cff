@@ -5,4 +5,6 @@ title: "rdh: reversible data hiding in Python"
 authors:
   - name: ShaikAhmad
 license: Apache-2.0
-version: 0.0.1.dev0
+version: 0.0.1
+date-released: 2026-12-23
+repository-code: "https://github.com/ReversibleDataHiding/rdh"
