@@ -35,4 +35,5 @@ assert payload == b"hello" and np.array_equal(restored, cover)
 The library works on 8-bit grayscale images in PNG, TIFF or BMP files. It hides data but
 does not encrypt it: anyone with the library can extract the payload.
 
-New here? Start with the [quick start](quickstart.md).
+Try the [demo in your browser](demo/index.md), or start with the
+[quick start](quickstart.md).

@@ -33,6 +33,7 @@ theme:
 
 markdown_extensions:
   - admonition
+  - md_in_html
   - pymdownx.highlight
   - pymdownx.superfences
   - toc:
@@ -53,8 +54,12 @@ plugins:
             separate_signature: true
             show_signature_annotations: true
 
+hooks:
+  - scripts/docs_hooks.py
+
 nav:
   - Home: index.md
+  - Demo: demo/index.md
   - Quick start: quickstart.md
   - Algorithms:
       - Choosing a method: algorithms/index.md
