@@ -1,0 +1,18 @@
+"""Reversible data hiding for 8-bit grayscale images."""
+
+from importlib.metadata import version as _version
+
+from rdh import io
+from rdh.errors import CapacityError, ExtractionError, RDHError
+from rdh.methods import ReversibleMethod
+
+__version__ = _version("rdh")
+
+__all__ = [
+    "CapacityError",
+    "ExtractionError",
+    "RDHError",
+    "ReversibleMethod",
+    "__version__",
+    "io",
+]
