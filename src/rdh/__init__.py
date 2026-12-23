@@ -4,12 +4,13 @@ from importlib.metadata import version as _version
 
 from rdh import io
 from rdh.errors import CapacityError, ExtractionError, RDHError
-from rdh.methods import HistogramShifting, ReversibleMethod
+from rdh.methods import DifferenceExpansion, HistogramShifting, ReversibleMethod
 
 __version__ = _version("rdh")
 
 __all__ = [
     "CapacityError",
+    "DifferenceExpansion",
     "ExtractionError",
     "HistogramShifting",
     "RDHError",

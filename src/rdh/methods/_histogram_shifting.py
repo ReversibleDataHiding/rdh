@@ -3,29 +3,19 @@
 from typing import NamedTuple
 
 import numpy as np
-from numpy.typing import NDArray
 
 from rdh.errors import CapacityError, ExtractionError
 from rdh.methods._base import Image, ReversibleMethod
+from rdh.methods._bits import to_bits, to_int
 
 # The first pixels carry the peak and minimum values, 8 bits each, in their LSBs.
 _HEADER = 16
-
-Bits = NDArray[np.uint8]
 
 
 class _Plan(NamedTuple):
     peak: int
     minimum: int
     room: int  # payload bits left after side information; negative if it does not fit
-
-
-def _to_bits(value: int, width: int) -> Bits:
-    return np.array([value >> i & 1 for i in reversed(range(width))], dtype=np.uint8)
-
-
-def _to_int(bits: Bits) -> int:
-    return int("".join(map(str, bits.tolist())), 2)
 
 
 def _plan(body: Image) -> _Plan:
@@ -105,10 +95,10 @@ class HistogramShifting(ReversibleMethod):
         recorded = np.flatnonzero(body == minimum)
         stream = np.concatenate(
             [
-                _to_bits(len(payload), width),
-                _to_bits(recorded.size, width),
+                to_bits(len(payload), width),
+                to_bits(recorded.size, width),
                 header & 1,
-                *(_to_bits(int(position), width) for position in recorded),
+                *(to_bits(int(position), width) for position in recorded),
                 np.unpackbits(np.frombuffer(payload, dtype=np.uint8)),
             ]
         )
@@ -121,7 +111,7 @@ class HistogramShifting(ReversibleMethod):
             body[(body < peak) & (body > minimum)] -= 1
             body[carriers] -= stream
 
-        fields = np.concatenate([_to_bits(peak, 8), _to_bits(minimum, 8)])
+        fields = np.concatenate([to_bits(peak, 8), to_bits(minimum, 8)])
         header[:] = (header & 0xFE) | fields
         return marked.reshape(cover.shape)
 
@@ -130,7 +120,7 @@ class HistogramShifting(ReversibleMethod):
             raise ExtractionError(f"image must have more than {_HEADER} pixels")
         restored = marked.flatten()
         header, body = restored[:_HEADER], restored[_HEADER:]
-        peak, minimum = _to_int(header[:8] & 1), _to_int(header[8:] & 1)
+        peak, minimum = to_int(header[:8] & 1), to_int(header[8:] & 1)
         if peak == minimum:
             raise ExtractionError("the header is not valid")
         moved = peak + 1 if peak < minimum else peak - 1
@@ -141,8 +131,8 @@ class HistogramShifting(ReversibleMethod):
         start = 2 * width + _HEADER
         if stream.size < start:
             raise ExtractionError("the side information is incomplete")
-        size = _to_int(stream[:width])
-        count = _to_int(stream[width : 2 * width])
+        size = to_int(stream[:width])
+        count = to_int(stream[width : 2 * width])
         lsbs = stream[2 * width : start]
         middle = start + count * width
         end = middle + 8 * size
@@ -150,7 +140,7 @@ class HistogramShifting(ReversibleMethod):
             raise ExtractionError("the side information is not consistent")
 
         recorded = np.array(
-            [_to_int(row) for row in stream[start:middle].reshape(count, width)],
+            [to_int(row) for row in stream[start:middle].reshape(count, width)],
             dtype=np.int64,
         )
         if count and (
