@@ -14,6 +14,7 @@ METHODS = [
     rdh.HistogramShifting(),
     rdh.DifferenceExpansion(),
     rdh.PredictionErrorExpansion(),
+    rdh.PixelValueOrdering(),
 ]
 
 every_method = pytest.mark.parametrize(
@@ -68,7 +69,7 @@ def test_marked_image_survives_a_lossless_file(method, tmp_path):
 
 @every_method
 @given(
-    cover=st.sampled_from(["black", "smooth", "smooth bright", "natural"]),
+    cover=st.sampled_from(["smooth", "smooth dark", "smooth bright", "natural"]),
     changes=st.lists(
         st.tuples(st.integers(0, 199), st.integers(0, 255)), min_size=1, max_size=20
     ),

@@ -7,6 +7,7 @@ from rdh.errors import CapacityError, ExtractionError, RDHError
 from rdh.methods import (
     DifferenceExpansion,
     HistogramShifting,
+    PixelValueOrdering,
     PredictionErrorExpansion,
     ReversibleMethod,
 )
@@ -18,6 +19,7 @@ __all__ = [
     "DifferenceExpansion",
     "ExtractionError",
     "HistogramShifting",
+    "PixelValueOrdering",
     "PredictionErrorExpansion",
     "RDHError",
     "ReversibleMethod",

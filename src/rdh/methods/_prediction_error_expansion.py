@@ -10,6 +10,7 @@ from rdh.methods import _bitmap
 from rdh.methods._base import Image, ReversibleMethod
 from rdh.methods._bitmap import Bitmap
 from rdh.methods._bits import Bits, to_bits, to_int
+from rdh.methods._reserved import reserve_rows
 
 Integers = NDArray[np.int64]
 
@@ -69,42 +70,36 @@ class _Encoder:
 
         If not ``exact``, the map has about the right size but no useful content.
         """
-        rows, columns = self.cover.shape
-        top = -(-self.header // columns)
-        while top < rows:
-            errors = self.prediction_errors(top)
-            inside = (errors >= -threshold) & (errors < threshold)
-            lowest = np.where(
-                inside, errors, np.where(errors < 0, -threshold, threshold)
-            )
-            highest = lowest + inside
-            pixels = self.cover[top:].astype(np.int64)
-            skipped = (pixels + lowest < 0) | (pixels + highest > 255)
 
-            everywhere = np.ones_like(skipped)
+        def build_map(top: int) -> Bits:
+            _, skipped = self._classify(threshold, top)
             if not skipped.any():
-                location_map = np.zeros(0, np.uint8)
-            elif exact:
-                location_map = _bitmap.encode(skipped, everywhere)
-            else:
-                size = round(_bitmap.estimate_size(skipped, everywhere))
-                location_map = np.zeros(size, np.uint8)
+                return np.zeros(0, np.uint8)
+            everywhere = np.ones_like(skipped)
+            if exact:
+                return _bitmap.encode(skipped, everywhere)
+            size = round(_bitmap.estimate_size(skipped, everywhere))
+            return np.zeros(size, np.uint8)
 
-            needed = -(-(self.header + location_map.size) // columns)
-            if needed <= top:
-                # Pad the map if it no longer reaches the last reserved row, because
-                # ``extract`` derives the number of rows from its size.
-                shortest = max(0, (top - 1) * columns + 1 - self.header)
-                padding = max(0, shortest - location_map.size)
-                location_map = np.pad(location_map, (0, padding))
-                carriers = inside & ~skipped
-                side = self.header + location_map.size
-                room = int(np.count_nonzero(carriers)) - side
-                return _Layout(
-                    threshold, top, location_map, errors, skipped, carriers, room
-                )
-            top = needed
-        return None
+        reserved = reserve_rows(self.cover.shape, self.header, build_map)
+        if reserved is None:
+            return None
+        top, location_map = reserved
+        inside, skipped = self._classify(threshold, top)
+        carriers = inside & ~skipped
+        room = int(np.count_nonzero(carriers)) - self.header - location_map.size
+        errors = self.prediction_errors(top)
+        return _Layout(threshold, top, location_map, errors, skipped, carriers, room)
+
+    def _classify(self, threshold: int, top: int) -> tuple[Bitmap, Bitmap]:
+        """Return which errors can carry a bit, and which pixels could overflow."""
+        errors = self.prediction_errors(top)
+        inside = (errors >= -threshold) & (errors < threshold)
+        shift = np.where(errors < 0, -threshold, threshold)
+        lowest = np.where(inside, errors, shift)
+        pixels = self.cover[top:].astype(np.int64)
+        overflows = (pixels + lowest < 0) | (pixels + lowest + inside > 255)
+        return inside, overflows
 
     def candidates(self) -> list[_Layout]:
         """Return approximate layouts for all thresholds, in ascending order."""
