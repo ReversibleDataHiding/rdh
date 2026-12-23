@@ -10,7 +10,11 @@ from hypothesis.extra.numpy import array_shapes, arrays
 import rdh
 from rdh.testing import check_method
 
-METHODS = [rdh.HistogramShifting(), rdh.DifferenceExpansion()]
+METHODS = [
+    rdh.HistogramShifting(),
+    rdh.DifferenceExpansion(),
+    rdh.PredictionErrorExpansion(),
+]
 
 every_method = pytest.mark.parametrize(
     "method", METHODS, ids=lambda method: type(method).__name__
@@ -64,7 +68,7 @@ def test_marked_image_survives_a_lossless_file(method, tmp_path):
 
 @every_method
 @given(
-    cover=st.sampled_from(["black", "smooth", "smooth bright", "one row"]),
+    cover=st.sampled_from(["black", "smooth", "smooth bright", "natural"]),
     changes=st.lists(
         st.tuples(st.integers(0, 199), st.integers(0, 255)), min_size=1, max_size=20
     ),

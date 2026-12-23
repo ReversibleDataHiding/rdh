@@ -2,7 +2,7 @@
 
 A small, well-tested Python library for reversible data hiding in 8-bit grayscale images.
 
-**Status:** early development. Histogram shifting (Ni et al., 2006) and, on the main branch, difference expansion (Tian, 2003) are implemented; two more methods are planned. The interface may still change.
+**Status:** early development. Histogram shifting (Ni et al., 2006) and, on the main branch, difference expansion (Tian, 2003) and prediction-error expansion (Thodi and Rodriguez, 2007) are implemented; more methods are planned. The interface may still change.
 
 ```
 pip install rdh
