@@ -3,7 +3,6 @@ message: "If you use this software, please cite it as below."
 type: software
 title: "rdh: reversible data hiding in Python"
 authors:
-  - given-names: Shaik
-    family-names: Ahmad
+  - name: ShaikAhmad
 license: Apache-2.0
 version: 0.0.1.dev0
