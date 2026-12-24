@@ -15,6 +15,12 @@ differences. The result is more capacity with less distortion.
 
 ## Limits
 
+!!! warning "Prediction-error expansion in rdh 0.1.0"
+    Before embedding, use `cover = np.ascontiguousarray(cover)` with NumPy imported
+    as `np`. Transposed and Fortran-ordered inputs can silently lose data in 0.1.0.
+    Always verify the recovered bytes and pixels before discarding the original.
+    If an earlier result fails verification, re-embed from the original image and message.
+
 - The capacity is less than 1 bit per pixel.
 - No pixel changes by more than the threshold, which is at most 32.
 - Pixels that could overflow are skipped and listed in a map. Images with large pure white

@@ -1,0 +1,21 @@
+.paper-tools {display:flex; flex-wrap:wrap; align-items:end; gap:.7rem; margin:1rem 0}
+.paper-tools[hidden], .rdh-paper[hidden] {display:none}
+.paper-tools label {font-weight:600; font-size:.7rem}
+.paper-tools input[type=search], .paper-tools select {
+  display:block; padding:.4rem; background:var(--md-default-bg-color);
+  border:1px solid var(--md-default-fg-color--light); border-radius:.2rem;
+  font:inherit; color:inherit; max-width:100%;
+}
+.paper-tools input[type=search] {width:12rem}
+.paper-tools input[type=checkbox] {accent-color:var(--md-primary-fg-color)}
+.paper-tools :focus-visible {outline:2px solid var(--md-accent-fg-color)}
+.rdh-paper {border-top:1px solid var(--md-default-fg-color--lightest); padding:.85rem 0}
+.md-typeset .rdh-paper h2 {font-size:1rem; font-weight:600; line-height:1.35; margin:.2rem 0}
+.md-typeset .rdh-paper p {margin:.22rem 0; overflow-wrap:anywhere}
+.rdh-paper small, #paper-count {font-size:.68rem; color:var(--md-default-fg-color--light)}
+#kodak-explorer {padding: .8rem; border:1px solid var(--md-default-fg-color--lightest); border-radius:.3rem}
+#kodak-explorer label {display:inline-block; margin:0 .8rem .5rem 0; font-weight:600}
+#kodak-explorer select {color:inherit; background:var(--md-default-bg-color); padding:.3rem; border:1px solid var(--md-default-fg-color--light); font:inherit}
+#kodak-explorer table {width:100%; margin-bottom:0}
+#kodak-explorer caption {text-align:left; padding:.45rem 0; font-weight:600}
+#kodak-explorer meter {width:4rem; vertical-align:middle}

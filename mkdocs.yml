@@ -65,11 +65,15 @@ nav:
   - Quick start: quickstart.md
   - Algorithms:
       - Choosing a method: algorithms/index.md
-      - Benchmarks: algorithms/benchmarks.md
       - Histogram shifting: algorithms/histogram-shifting.md
       - Difference expansion: algorithms/difference-expansion.md
       - Prediction-error expansion: algorithms/prediction-error-expansion.md
       - Pixel-value ordering: algorithms/pixel-value-ordering.md
+  - Benchmarks: algorithms/benchmarks.md
+  - Research library: research.md
+  - Tutorials: tutorials.md
+  - Correctness review: audit.md
+  - Contribute: contribute.md
   - API reference: api.md
   - About: about.md
 

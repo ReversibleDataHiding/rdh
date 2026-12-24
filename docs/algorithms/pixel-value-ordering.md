@@ -14,6 +14,8 @@ Smooth blocks are used first.
 
 ## Limits
 
+- The [capacity estimate](../audit.md#capacity-and-parameter-search) can be conservative
+  because the search does not optimize every noise limit.
 - A block holds at most two bits, so the capacity is low.
 - Perfectly flat areas hold nothing, because their pixels do not differ. Artificial images may
   have no capacity.

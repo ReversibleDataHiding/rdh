@@ -1,0 +1,24 @@
+name: Bug report
+description: Report unexpected behaviour with a small example.
+body:
+- type: markdown
+  attributes:
+    value: Use synthetic or shareable data. [Report security issues privately](https://github.com/ReversibleDataHiding/rdh/security/advisories/new).
+- type: textarea
+  attributes:
+    label: Environment
+    description: Give the rdh, NumPy and Python versions, operating system and method.
+  validations:
+    required: true
+- type: textarea
+  attributes:
+    label: Reproduction
+    description: Include minimal code with generated inputs, shape, dtype, memory order and seed.
+  validations:
+    required: true
+- type: textarea
+  attributes:
+    label: Expected and observed results
+    description: Include the error, or say whether recovered pixels and payload match.
+  validations:
+    required: true

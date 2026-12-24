@@ -70,3 +70,22 @@ def test_literature_comparisons_cover_both_pairings():
         assert int(row["payload_bits"]) == 8 * round(float(row["target_bits"]) / 8)
         delta = float(row["measured_db"]) - float(row["published_db"])
         assert delta == pytest.approx(float(row["delta_db"]), abs=1e-6)
+
+
+def test_kodak_records_keep_unavailable_rates():
+    from collections import Counter
+
+    with (ROOT / "docs/algorithms/kodak.csv").open(encoding="utf-8") as stream:
+        rows = list(csv.DictReader(stream))
+    keys = {(r["image"], r["method"], r["target_bpp"]) for r in rows}
+    assert len(rows) == len(keys) == 24 * 4 * 5
+    assert set(Counter(r["image"] for r in rows).values()) == {20}
+    for row in rows:
+        fits = int(row["requested_bits"]) <= int(row["capacity_bits"])
+        assert int(row["fits"]) == int(fits)
+        if fits:
+            assert -1 <= float(row["ssim"]) <= 1
+            assert float(row["psnr_db"]) > 0
+        else:
+            assert not row["psnr_db"] and not row["ssim"]
+    assert sum(int(r["fits"]) for r in rows) == 324

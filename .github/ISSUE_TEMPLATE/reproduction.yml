@@ -1,0 +1,30 @@
+name: Benchmark reproduction
+description: Report an independent measurement, match or discrepancy.
+body:
+- type: markdown
+  attributes:
+    value: Use synthetic or shareable data. [Report security issues privately](https://github.com/ReversibleDataHiding/rdh/security/advisories/new).
+- type: textarea
+  attributes:
+    label: Reference
+    description: Link the paper, table or benchmark row, method and target payload in bits.
+  validations:
+    required: true
+- type: textarea
+  attributes:
+    label: Inputs and settings
+    description: Identify the dataset, checksum, preprocessing, parameters and seed.
+  validations:
+    required: true
+- type: textarea
+  attributes:
+    label: Environment and command
+    description: Provide the rdh version or commit, dependencies and command.
+  validations:
+    required: true
+- type: textarea
+  attributes:
+    label: Results and comparison
+    description: Give capacity, measured PSNR, reference values, and whether both bytes and pixels recovered.
+  validations:
+    required: true

@@ -109,3 +109,24 @@ def test_missing_bit_is_rejected():
     marked[1:].reshape(-1)[last] = 200  # too far from its prediction to carry a bit
     with pytest.raises(rdh.ExtractionError, match="not consistent"):
         METHOD.extract(marked)
+
+
+@pytest.mark.parametrize("layout", ["transpose", "fortran", "strided"])
+@pytest.mark.parametrize("size", [0, 5, None])
+def test_embedding_is_independent_of_memory_layout(layout, size):
+    image = natural(shape=(128, 96), spread=3)
+    cover = {
+        "transpose": image.T,
+        "fortran": np.asfortranarray(image),
+        "strided": image[::-1, ::2],
+    }[layout]
+    reference = np.ascontiguousarray(cover)
+    capacity = METHOD.capacity(reference)
+    assert capacity >= 40 and METHOD.capacity(cover) == capacity
+    payload = bytes([0xA5]) * (capacity // 8 if size is None else size)
+    marked = METHOD.embed(cover, payload)
+    assert np.array_equal(marked, METHOD.embed(reference, payload))
+    decoded, restored = METHOD.extract(np.asfortranarray(marked))
+    assert decoded == payload
+    assert np.array_equal(restored, reference)
+    assert np.array_equal(cover, reference)

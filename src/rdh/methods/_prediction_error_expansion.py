@@ -190,8 +190,9 @@ class PredictionErrorExpansion(ReversibleMethod):
 
         change = np.where(errors < 0, -threshold, threshold)
         change[skipped] = 0
-        change.ravel()[positions] = errors.ravel()[positions] + content
-        change.ravel()[end:] = 0
+        # flat writes through even if the input produced a Fortran-order array.
+        change.flat[positions] = errors.ravel()[positions] + content
+        change.flat[end:] = 0
 
         marked = cover.copy()
         marked[top:] = cover[top:] + change
