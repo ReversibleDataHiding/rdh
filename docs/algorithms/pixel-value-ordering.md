@@ -37,6 +37,8 @@ method = rdh.PixelValueOrdering(block=(2, 3))
   whose original bits are embedded ahead of the payload.
 - The map is compressed with a small context-based arithmetic coder.
 
+[See measurements and limits of the published comparisons](benchmarks.md#published-comparisons).
+
 ## Reference
 
 X. Li, J. Li, B. Li and B. Yang, "High-fidelity reversible data hiding scheme based on

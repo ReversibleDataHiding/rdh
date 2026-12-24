@@ -28,6 +28,8 @@ A map says which pairs were expanded. It is compressed and embedded with the pay
   context-based arithmetic coder.
 - The map skips pairs that cannot be changed, because `extract` can recognise them.
 
+[See measurements and limits of the published comparisons](benchmarks.md#published-comparisons).
+
 ## Reference
 
 J. Tian, "Reversible data embedding using a difference expansion", *IEEE Transactions on

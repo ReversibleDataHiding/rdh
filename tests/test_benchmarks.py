@@ -1,0 +1,54 @@
+"""Guard the published comparison against payload and input drift."""
+
+import csv
+import hashlib
+import runpy
+from pathlib import Path
+
+import numpy as np
+import pytest
+from covers import natural
+
+import rdh
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "benchmarks/measure.py"
+pytestmark = pytest.mark.skipif(not SCRIPT.exists(), reason="needs the checkout")
+
+
+@pytest.fixture
+def bench():
+    return runpy.run_path(str(SCRIPT))
+
+
+def test_payload_is_a_fixed_prefix(bench):
+    payload = bench["payload"]
+    expected = payload(257)
+    assert payload(1250)[:257] == expected
+    assert payload(257) == expected
+
+
+@pytest.mark.parametrize("rate", [-1, 0, 1e-10, float("inf"), float("nan"), 9])
+def test_reject_invalid_rates(bench, rate):
+    with pytest.raises(ValueError):
+        bench["sizes"](natural(), [rate])
+
+
+def test_bad_image_does_not_replace_boat(bench, tmp_path):
+    path = tmp_path / "boat.tif"
+    path.write_bytes(b"wrong file")
+    with pytest.raises(ValueError, match="USC-SIPI"):
+        bench["suite"](path)
+
+
+def test_published_hills_scores(bench):
+    cover = rdh.io.read(ROOT / "docs/demo/sample.png")
+    digest = hashlib.sha256(cover.tobytes()).hexdigest()
+    with (ROOT / "docs/algorithms/results.csv").open(encoding="utf-8") as stream:
+        rows = [r for r in csv.DictReader(stream) if r["image"] == "Hills"]
+    for method in bench["METHODS"]:
+        row = next(r for r in rows if r["method"] == type(method).__name__)
+        assert row["pixels_sha256"] == digest
+        assert int(row["capacity_bits"]) == method.capacity(cover)
+        value = bench["score"](method, cover, int(row["payload_bits"]) // 8)
+        assert np.isclose(value, float(row["psnr_db"]), atol=1e-6, rtol=0)

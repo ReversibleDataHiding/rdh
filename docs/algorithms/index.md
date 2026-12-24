@@ -16,13 +16,15 @@ fit.
 | Method | Capacity | 0.01 bpp | 0.05 bpp | 0.1 bpp | 0.2 bpp | 0.4 bpp |
 | --- | --- | --- | --- | --- | --- | --- |
 | Histogram shifting | 0.022 bpp | 52.03 dB | – | – | – | – |
-| Difference expansion | 0.482 bpp | 41.07 dB | 40.35 dB | 39.72 dB | 38.35 dB | 34.72 dB |
-| Prediction-error expansion | 0.966 bpp | 59.37 dB | 51.90 dB | 49.49 dB | 43.74 dB | 38.18 dB |
-| Pixel-value ordering | 0.090 bpp | 65.61 dB | 56.38 dB | – | – | – |
+| Difference expansion | 0.482 bpp | 41.07 dB | 40.35 dB | 39.72 dB | 38.36 dB | 34.72 dB |
+| Prediction-error expansion | 0.966 bpp | 59.37 dB | 51.89 dB | 49.49 dB | 43.74 dB | 38.18 dB |
+| Pixel-value ordering | 0.090 bpp | 65.55 dB | 56.39 dB | – | – | – |
 
 These are results of this library, not of the original papers. Capacity excludes all side
 information, so it is lower than figures that count only the pixels that can carry a bit.
 Other images give other results.
+
+[See the full benchmarks, published comparisons and reproduction steps](benchmarks.md).
 
 To measure your own image, run this from a copy of the repository:
 
