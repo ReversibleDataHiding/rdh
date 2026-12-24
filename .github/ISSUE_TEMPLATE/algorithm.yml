@@ -1,0 +1,30 @@
+name: Algorithm proposal
+description: Suggest a research baseline or an extension.
+body:
+- type: markdown
+  attributes:
+    value: Use synthetic or shareable data. [Report security issues privately](https://github.com/ReversibleDataHiding/rdh/security/advisories/new).
+- type: textarea
+  attributes:
+    label: Paper
+    description: Provide the authors, year, DOI or stable paper link and any upstream licenses.
+  validations:
+    required: true
+- type: textarea
+  attributes:
+    label: Method and scope
+    description: Explain the method, potential improvements, supported inputs, side information and boundary handling.
+  validations:
+    required: true
+- type: textarea
+  attributes:
+    label: Implementation and tests
+    description: Link code if available. Describe how to test exact recovery and capacity limits.
+  validations:
+    required: true
+- type: textarea
+  attributes:
+    label: Benchmarks
+    description: List datasets, metrics and published results to reproduce, including any known deviations.
+  validations:
+    required: true

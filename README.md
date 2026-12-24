@@ -60,3 +60,10 @@ Keep `main` as the production branch and verify changes on a branch preview.
 Before connecting `reversibledatahiding.com`, open `/demo/` on the preview,
 hide a message in the sample image, download the PNG and extract the same
 message with the same method.
+
+## Research and contributions
+
+Browse the [research library](https://reversibledatahiding.com/research/),
+[submit an independent result](https://reversibledatahiding.com/contribute/) or
+read the [contribution guide](CONTRIBUTING.md) and [roadmap](ROADMAP.md).
+For vulnerabilities use [private reporting](SECURITY.md).
