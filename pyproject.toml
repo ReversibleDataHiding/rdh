@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "rdh"
-version = "0.0.1"
+version = "0.1.0"
 description = "Reversible data hiding for 8-bit grayscale images"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -13,7 +13,7 @@ license-files = ["LICENSE"]
 authors = [{ name = "Shaik Ahmad" }]
 keywords = ["reversible data hiding", "lossless data hiding", "watermarking"]
 classifiers = [
-    "Development Status :: 2 - Pre-Alpha",
+    "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
     "Programming Language :: Python :: 3",
     "Topic :: Scientific/Engineering :: Image Processing",
@@ -21,6 +21,8 @@ classifiers = [
 dependencies = ["numpy>=1.24", "pillow>=10"]
 
 [project.urls]
+Documentation = "https://reversibledatahiding.com/"
+Benchmarks = "https://reversibledatahiding.com/algorithms/benchmarks/"
 Repository = "https://github.com/ReversibleDataHiding/rdh"
 Issues = "https://github.com/ReversibleDataHiding/rdh/issues"
 

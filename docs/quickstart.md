@@ -2,19 +2,18 @@
 
 ## Install
 
-These examples use the [development version](https://github.com/ReversibleDataHiding/rdh). PyPI release 0.0.1 only includes
-histogram shifting. With Python 3.10 or later, run this from the root of the
-source checkout that contains these docs (`pyproject.toml` and `docs/`).
+Use Python 3.10 or newer. Version 0.1.0 includes all four methods and the
+metrics used here.
 
 ```sh
-python -m pip install .
+python -m pip install "rdh>=0.1.0"
 ```
 
-For SSIM, use `python -m pip install ".[ssim]"` instead.
+To compute SSIM, install `python -m pip install "rdh[ssim]>=0.1.0"`.
 
 ## Read an image
 
-To run the examples without finding a photo, copy `docs/demo/sample.png` to
+To run the examples without finding a photo, save the [sample PNG](demo/sample.png) as
 `cover.png` in your working directory. This generated grayscale sample has
 enough capacity for the message below.
 

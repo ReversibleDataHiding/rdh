@@ -9,11 +9,8 @@ methods, meant as baselines for research.
 
 ## Try histogram shifting
 
-The published release (0.0.1) includes histogram shifting. For all four methods
-and the metrics in these docs, follow the [source installation steps](quickstart.md#install).
-
 ```sh
-python -m pip install rdh
+python -m pip install "rdh>=0.1.0"
 ```
 
 ```python
