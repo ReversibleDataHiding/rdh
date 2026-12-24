@@ -1,0 +1,23 @@
+name: macOS
+
+# Kept apart from CI because GitHub sometimes has no macOS runner available,
+# which cancels the job after 15 minutes and would mark all of CI as failed.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install ".[dev]"
+      - run: pytest
