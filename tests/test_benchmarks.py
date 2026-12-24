@@ -52,3 +52,21 @@ def test_published_hills_scores(bench):
         assert int(row["capacity_bits"]) == method.capacity(cover)
         value = bench["score"](method, cover, int(row["payload_bits"]) // 8)
         assert np.isclose(value, float(row["psnr_db"]), atol=1e-6, rtol=0)
+
+
+def test_literature_comparisons_cover_both_pairings():
+    with (ROOT / "docs/algorithms/literature.csv").open(encoding="utf-8") as stream:
+        rows = list(csv.DictReader(stream))
+    tian = [r for r in rows if r["method"] == "DifferenceExpansion"]
+    for direction in ("horizontal", "vertical"):
+        assert [int(r["payload_bits"]) for r in tian if r["pairing"] == direction] == [
+            39568,
+            63680,
+            84064,
+            101088,
+            120616,
+        ]
+    for row in rows:
+        assert int(row["payload_bits"]) == 8 * round(float(row["target_bits"]) / 8)
+        delta = float(row["measured_db"]) - float(row["published_db"])
+        assert delta == pytest.approx(float(row["delta_db"]), abs=1e-6)

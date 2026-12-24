@@ -13,6 +13,23 @@ difference 2 × 5 + 1 = 11, and the pair becomes 209 and 198.
 
 A map says which pairs were expanded. It is compressed and embedded with the payload.
 
+## Try vertical pairs
+
+Transpose both images at the method boundary to pair pixels down each column.
+Use the same direction when extracting. The following example uses the grayscale
+`cover.png` from the [quick start](../quickstart.md).
+
+```python
+import numpy as np
+import rdh
+
+cover = rdh.io.read("cover.png")
+method = rdh.DifferenceExpansion()
+marked = method.embed(cover.T.copy(), b"hello").T.copy()
+payload, restored = method.extract(marked.T.copy())
+assert payload == b"hello" and np.array_equal(restored.T, cover)
+```
+
 ## Limits
 
 - One pass holds less than 0.5 bits per pixel. For more, embed again into the marked image

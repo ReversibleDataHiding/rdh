@@ -34,6 +34,10 @@ def write(path: str | PathLike[str], image: NDArray[np.uint8]) -> None:
         raise ValueError(
             f"unsupported extension {suffix!r}; use one of {', '.join(_FORMATS)}"
         )
+    if not isinstance(image, np.ndarray):
+        raise TypeError("image must be a NumPy array")
     if image.dtype != np.uint8 or image.ndim != 2:
         raise ValueError("image must be a 2-D uint8 array")
+    if not image.size:
+        raise ValueError("image must contain at least one pixel")
     _PILImage.fromarray(image).save(path, format=_FORMATS[suffix])

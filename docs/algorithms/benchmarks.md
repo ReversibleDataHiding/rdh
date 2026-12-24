@@ -41,27 +41,72 @@ The differences below are descriptive, not evidence that one implementation is s
 The published columns come from later studies comparing earlier algorithms. Each
 difference is rounded to two decimals. The following limits matter when interpreting them.
 
-- **Histogram shifting.** [Ni et al., Table I](https://web.njit.edu/~ansari/papers/06TCAS.pdf#page=6)
-  report 7,301 bits at 48.2 dB on *Boat*. Our single-pair method reaches 5,744 bits
-  at 51.97 dB. The largest bin in our TIFF has only 5,796 pixels, so this input
-  cannot carry 7,301 bits using one peak. The header alone cannot explain the gap.
-- **Difference expansion.** [Tian, Table II](https://staff.emu.edu.tr/alexanderchefranov/Documents/CMSE492/Spring2021/Tian2003%20Reversible%20data%20embedding.pdf#page=6)
-  reports 44.20 dB for 39,566 bits on *Lena*. This suite uses different images.
-  The API accepts whole bytes, and this implementation uses one embedding layer.
-  A direct reproduction remains open.
-- **Prediction-error expansion.** Our default uses a causal three-neighbour predictor
-  and a self-contained overflow map. A comparison with a matching configuration from
-  [Thodi and Rodriguez](https://doi.org/10.1109/TIP.2006.891046) remains open.
-- **Pixel-value ordering.** The comparison study reports optimized block sizes of
-  2 × 4 and 2 × 2 respectively. Here the library picks a block size automatically
-  and stores its parameters inside the image.
+### Why the histogram capacities differ
+
+[Ni et al., Table I and Section III](https://web.njit.edu/~ansari/papers/06TCAS.pdf#page=6)
+report 7,301 net bits at 48.2 dB on *Boat*. Section III states that all experiments
+used **two** peak–minimum pairs. This library uses **one**. In the verified TIFF,
+gray levels 148 and 147 occur 5,796 and 5,677 times. One peak cannot carry more
+than 5,796 bits even before side information. Our method carries 5,744 bits at
+51.97 dB. The two peak counts alone do not tell us which intervals or overhead
+the authors used, so the two-pair result remains unverified.
+
+### Difference expansion and pairing direction
+
+[Tian, Table II](https://staff.emu.edu.tr/alexanderchefranov/Documents/CMSE492/Spring2021/Tian2003%20Reversible%20data%20embedding.pdf#page=6)
+uses a 512 × 512 grayscale *Lena*. We tested the first five points on a public
+grayscale TIFF. We rounded each payload to the nearest byte, with ties to even.
+The last three columns give PSNR in dB.
+
+| Paper bits | Tested bits | Tian | Horizontal (default) | Vertical |
+| ---: | ---: | ---: | ---: | ---: |
+| 39,566 | 39,568 | 44.20 | 42.63 | 44.22 |
+| 63,676 | 63,680 | 42.86 | 41.00 | 42.88 |
+| 84,066 | 84,064 | 41.55 | 39.52 | 41.21 |
+| 101,089 | 101,088 | 40.06 | 38.03 | 40.07 |
+| 120,619 | 120,616 | 37.66 | 35.22 | 37.66 |
+
+We tested vertical pairs by transposing the input before embedding. This changes
+the differences between paired pixels and the location map. Four vertical results
+are within 0.02 dB of Table II. The largest gap is 0.34 dB at 84,064 bits.
+The paper uses a different map encoder. We cannot isolate its effect without
+the original inputs and encoder settings. Later points exceed our single-layer
+capacity of 130,465 bits on this file.
+
+### Prediction-error expansion
+
+At 0.4 bpp on the same TIFF, our default gives **41.71 dB** for 104,856 bits.
+[Khan et al., Figure 12](https://doi.org/10.1016/j.ins.2014.03.118) report
+37.01 dB at 0.4 bpp for the earlier 2004 method. Their reference 92 predates
+[Thodi and Rodriguez (2007)](https://doi.org/10.1109/TIP.2006.891046).
+The 4.70 dB gap is a cross-method comparison. The 2007 settings have not been
+independently reproduced.
+
+### Pixel-value ordering
+
+On *Lena*, the default yields 60.35 and 56.24 dB at 10,000 and 20,000 bits.
+[Tables 2 and 3 of the comparison study](https://doi.org/10.1007/s11554-019-00867-w)
+give 60.34 and 56.20 dB. The study optimized block sizes. The library selects
+a size automatically and stores its parameters in the marked image.
+
+### Repeat the historical comparisons
+
+[Download the comparison CSV](literature.csv). To repeat these checks, use the
+original Boat TIFF below and obtain the [grayscale benchmark file](https://github.com/androbaza/standard-test-images/blob/85842b870bb0140b2da504bc4aaa79e501ef9f1e/lena_gray_512.tif)
+separately. Both file checksums are enforced. The repository does not include
+either image. The command prints the two largest bins for each image to standard
+error and verifies the recovered bytes and pixels for every CSV row.
+
+```sh
+python benchmarks/literature.py boat.tif lena_gray_512.tif > comparison.csv
+```
 
 ## Reproduce the results
 
-Use the source checkout containing this page. The published PyPI release 0.0.1
-predates the full suite. The CSV records the package metadata version, which
-also reads 0.0.1 in this development checkout. The algorithm code is from
+Use the source checkout containing this page. The original CSV records
+the development checkout's metadata version (0.0.1). Its algorithm code is from
 [commit 2e6207f](https://github.com/ReversibleDataHiding/rdh/commit/2e6207f).
+The older PyPI 0.0.1 package does not contain the full suite.
 
 Download the original [USC-SIPI Boat TIFF](https://sipi.usc.edu/database/download.php?vol=misc&img=boat.512)
 as `boat.tif`. The script checks its SHA-256 before starting. We do not redistribute it.

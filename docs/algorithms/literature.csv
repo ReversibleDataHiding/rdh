@@ -1,0 +1,14 @@
+reference,method,pairing,target_bits,payload_bits,published_db,measured_db,delta_db
+Tian II,DifferenceExpansion,horizontal,39566,39568,44.20,42.629464,-1.570536
+Tian II,DifferenceExpansion,horizontal,63676,63680,42.86,40.996005,-1.863995
+Tian II,DifferenceExpansion,horizontal,84066,84064,41.55,39.522018,-2.027982
+Tian II,DifferenceExpansion,horizontal,101089,101088,40.06,38.028336,-2.031664
+Tian II,DifferenceExpansion,horizontal,120619,120616,37.66,35.217143,-2.442857
+Tian II,DifferenceExpansion,vertical,39566,39568,44.20,44.219697,+0.019697
+Tian II,DifferenceExpansion,vertical,63676,63680,42.86,42.877866,+0.017866
+Tian II,DifferenceExpansion,vertical,84066,84064,41.55,41.209000,-0.341000
+Tian II,DifferenceExpansion,vertical,101089,101088,40.06,40.067155,+0.007155
+Tian II,DifferenceExpansion,vertical,120619,120616,37.66,37.663340,+0.003340
+Khan Fig 12,PredictionErrorExpansion,default,104857.6,104856,37.01,41.713210,+4.703210
+PVO Tables 2-3,PixelValueOrdering,default,10000,10000,60.34,60.345052,+0.005052
+PVO Tables 2-3,PixelValueOrdering,default,20000,20000,56.20,56.244334,+0.044334
