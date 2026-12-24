@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "rdh"
-version = "0.1.0"
+version = "0.1.1"
 description = "Reversible data hiding for 8-bit grayscale images"
 readme = "README.md"
 requires-python = ">=3.10"

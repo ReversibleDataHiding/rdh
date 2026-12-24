@@ -16,7 +16,7 @@ differences. The result is more capacity with less distortion.
 ## Limits
 
 !!! warning "Prediction-error expansion in rdh 0.1.0"
-    Before embedding, use `cover = np.ascontiguousarray(cover)` with NumPy imported
+    Upgrade to 0.1.1 or later. If you must use 0.1.0, use `cover = np.ascontiguousarray(cover)` with NumPy imported
     as `np`. Transposed and Fortran-ordered inputs can silently lose data in 0.1.0.
     Always verify the recovered bytes and pixels before discarding the original.
     If an earlier result fails verification, re-embed from the original image and message.

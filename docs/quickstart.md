@@ -2,14 +2,14 @@
 
 ## Install
 
-Use Python 3.10 or newer. Version 0.1.0 includes all four methods and the
+Use Python 3.10 or newer. Version 0.1.1 includes all four methods and the
 metrics used here.
 
 ```sh
-python -m pip install "rdh>=0.1.0"
+python -m pip install "rdh>=0.1.1"
 ```
 
-To compute SSIM, install `python -m pip install "rdh[ssim]>=0.1.0"`.
+To compute SSIM, install `python -m pip install "rdh[ssim]>=0.1.1"`.
 
 ## Read an image
 

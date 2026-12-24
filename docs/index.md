@@ -13,7 +13,7 @@ quality and checking exact recovery.
 ## Try histogram shifting
 
 ```sh
-python -m pip install "rdh>=0.1.0"
+python -m pip install "rdh>=0.1.1"
 ```
 
 ```python
