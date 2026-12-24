@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.1
+
+- Fix silent data loss in prediction-error expansion on transposed or
+  Fortran-ordered arrays. Writes now update the working array directly.
+- Check empty, short and full payloads on non-contiguous inputs. The file
+  format is unchanged.
+- If you used 0.1.0 on a non-contiguous input, verify the recovered bytes and
+  pixels against your originals. If they differ, re-embed from those originals.
+  The patch cannot reconstruct data that was never written.
+
 ## 0.1.0
 
 - Add difference expansion, prediction-error expansion and pixel-value ordering alongside histogram shifting.

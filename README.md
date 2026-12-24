@@ -2,7 +2,7 @@
 
 A small, well-tested Python library for reversible data hiding in 8-bit grayscale images.
 
-Version 0.1.0 provides histogram shifting, difference expansion, prediction-error
+Version 0.1.1 provides histogram shifting, difference expansion, prediction-error
 expansion and pixel-value ordering. Each method reports capacity in bits and
 recovers both the payload and the original pixels from a lossless marked image.
 
@@ -10,10 +10,13 @@ recovers both the payload and the original pixels from a lossless marked image.
 [Browser demo](https://reversibledatahiding.com/demo/) ·
 [Benchmarks](https://reversibledatahiding.com/algorithms/benchmarks/)
 
+**Upgrade from 0.1.0** if you use prediction-error expansion on transposed or
+Fortran-ordered arrays. [Read the recovery advisory](https://reversibledatahiding.com/audit/).
+
 Requires Python 3.10 or newer. For SSIM, install `rdh[ssim]`.
 
 ```
-python -m pip install "rdh>=0.1.0"
+python -m pip install "rdh>=0.1.1"
 ```
 
 ```python
