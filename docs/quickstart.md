@@ -2,7 +2,7 @@
 
 ## Install
 
-These examples use the development version. PyPI release 0.0.1 only includes
+These examples use the [development version](https://github.com/ReversibleDataHiding/rdh). PyPI release 0.0.1 only includes
 histogram shifting. With Python 3.10 or later, run this from the root of the
 source checkout that contains these docs (`pyproject.toml` and `docs/`).
 
@@ -13,6 +13,10 @@ python -m pip install .
 For SSIM, use `python -m pip install ".[ssim]"` instead.
 
 ## Read an image
+
+To run the examples without finding a photo, copy `docs/demo/sample.png` to
+`cover.png` in your working directory. This generated grayscale sample has
+enough capacity for the message below.
 
 ```python
 import numpy as np

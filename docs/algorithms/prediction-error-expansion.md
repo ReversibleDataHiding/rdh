@@ -29,6 +29,8 @@ differences. The result is more capacity with less distortion.
 Later methods, such as Sachnev et al. (2009), predict from pixels on all sides and sort them
 by local variance, which distorts less. This class does neither.
 
+[See measurements and limits of the published comparisons](benchmarks.md#published-comparisons).
+
 ## References
 
 - D. M. Thodi and J. J. Rodriguez, "Expansion embedding techniques for reversible

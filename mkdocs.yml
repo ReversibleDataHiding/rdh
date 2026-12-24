@@ -65,6 +65,7 @@ nav:
   - Quick start: quickstart.md
   - Algorithms:
       - Choosing a method: algorithms/index.md
+      - Benchmarks: algorithms/benchmarks.md
       - Histogram shifting: algorithms/histogram-shifting.md
       - Difference expansion: algorithms/difference-expansion.md
       - Prediction-error expansion: algorithms/prediction-error-expansion.md

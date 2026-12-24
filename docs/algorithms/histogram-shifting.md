@@ -23,6 +23,8 @@ stays for 0 and moves into the freed value for 1.
 - The pair is chosen for the largest usable payload, which is not always the highest peak
   and the lowest minimum.
 
+[See measurements and limits of the published comparisons](benchmarks.md#published-comparisons).
+
 ## Reference
 
 Z. Ni, Y.-Q. Shi, N. Ansari and W. Su, "Reversible data hiding", *IEEE Transactions on
