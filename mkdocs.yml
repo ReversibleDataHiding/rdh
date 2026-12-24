@@ -1,0 +1,77 @@
+site_name: rdh
+site_description: Reversible data hiding for 8-bit grayscale images, in Python
+site_url: https://reversibledatahiding.com/
+repo_url: https://github.com/ReversibleDataHiding/rdh
+repo_name: ReversibleDataHiding/rdh
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  custom_dir: overrides
+  font: false  # no requests to Google Fonts
+  icon:
+    logo: material/image-lock-outline
+    repo: fontawesome/brands/github
+  features:
+    - content.code.copy
+    - navigation.sections
+    - navigation.footer
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+markdown_extensions:
+  - attr_list
+  - admonition
+  - md_in_html
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - toc:
+      permalink: true
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            docstring_style: google
+            inherited_members: true
+            show_root_heading: true
+            show_source: false
+            heading_level: 3
+            separate_signature: true
+            show_signature_annotations: true
+
+hooks:
+  - scripts/docs_hooks.py
+
+nav:
+  - Home: index.md
+  - Demo: demo/index.md
+  - Quick start: quickstart.md
+  - Algorithms:
+      - Choosing a method: algorithms/index.md
+      - Histogram shifting: algorithms/histogram-shifting.md
+      - Difference expansion: algorithms/difference-expansion.md
+      - Prediction-error expansion: algorithms/prediction-error-expansion.md
+      - Pixel-value ordering: algorithms/pixel-value-ordering.md
+  - API reference: api.md
+  - About: about.md
+
+validation:
+  links:
+    anchors: warn
