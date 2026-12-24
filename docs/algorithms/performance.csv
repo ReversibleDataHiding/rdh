@@ -1,0 +1,11 @@
+method,target_bpp,bits,embed_ms,extract_ms,peak_mib
+HistogramShifting,0.01,1968,2.42,0.25,46.6
+DifferenceExpansion,0.01,1968,102.82,34.05,52.7
+DifferenceExpansion,0.05,9832,107.92,33.9,53.1
+DifferenceExpansion,0.1,19664,110.51,33.87,53.4
+PredictionErrorExpansion,0.01,1968,230.75,19.08,65.2
+PredictionErrorExpansion,0.05,9832,224.84,18.18,65.1
+PredictionErrorExpansion,0.1,19664,228.64,18.66,65.3
+PixelValueOrdering,0.01,1968,142.64,2.94,101.3
+PixelValueOrdering,0.05,9832,139.54,2.88,101.9
+PixelValueOrdering,0.1,19664,148.67,3.16,101.3

@@ -26,6 +26,83 @@ The header and other side information are already accounted for. Divide by eight
 round down for the largest payload in bytes. A blank PSNR in the CSV marks a case
 where no whole byte fits.
 
+## Kodak photographs
+
+Of 480 requests across 24 photos, four methods and five rates, **324 fit**.
+All 324 recovered the original pixels and message exactly. The remaining 156
+exceeded capacity. At 0.1 bpp, prediction-error expansion worked on every photo.
+Pixel-value ordering worked on 13. This matters when comparing image quality
+because the set of images that fit changes with the method.
+
+<div id="kodak-explorer" hidden>
+<label>Photo <select aria-label="Photo"></select></label>
+<label>Payload (bpp) <select aria-label="Payload rate"></select></label>
+<div style="overflow-x:auto">
+<table>
+<caption aria-live="polite"></caption>
+<thead><tr><th>Method</th><th>Capacity (bits)</th><th>PSNR (dB)</th><th>SSIM</th><th>Changed</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+</div>
+<link rel="stylesheet" href="../../library.css">
+<script type="module" src="../kodak.js"></script>
+
+**Number of photos that fit, out of 24**
+
+| Method | 0.01 bpp | 0.05 | 0.10 | 0.20 | 0.40 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Histogram shifting | 24 | 2 | 1 | 0 | 0 |
+| Difference expansion | 24 | 24 | 24 | 24 | 22 |
+| Prediction-error expansion | 24 | 24 | 24 | 24 | 24 |
+| Pixel-value ordering | 24 | 22 | 13 | 0 | 0 |
+
+At 0.01 bpp all four methods fit the same 24 images. The table shows medians.
+PSNR and SSIM compare each marked image with its unmarked grayscale input.
+
+| Method | PSNR (dB) | SSIM |
+| --- | ---: | ---: |
+| Histogram shifting | 51.34 | 0.9997 |
+| Difference expansion | 46.65 | 0.9888 |
+| Prediction-error expansion | 60.51 | 0.9996 |
+| Pixel-value ordering | 67.09 | 0.9998 |
+
+[Download Kodak measurements](kodak.csv) · [Source file checksums](https://github.com/ReversibleDataHiding/rdh/blob/main/benchmarks/kodak.sha256)
+
+For reproduction, obtain the 24 original PNGs from the
+[Kodak collection](https://r0k.us/graphics/kodak/) under the source's terms.
+Place `kodim01.png` through `kodim24.png` in a local folder called `kodak`.
+The runner verifies SHA-256, converts each file to 8-bit grayscale with
+Pillow's `convert("L")` at the original dimensions, and records the resulting
+pixel hash. No photographs are redistributed. SSIM uses
+[the library defaults](../api.md#rdh.metrics.ssim).
+
+## Timing and memory
+
+These are local measurements on the 384 × 512 Hills sample at 1,968 bits,
+using Python 3.12 on Linux and an AMD Ryzen 5 9600X. Each method and rate ran
+in a fresh process with one warm-up and five measured round trips.
+Times are medians of public calls, excluding disk I/O. Peak resident memory
+includes the interpreter, dependencies, warm-up and verification. It measures
+the whole process, so differences should be interpreted cautiously.
+
+| Method | Embed (ms) | Extract (ms) | Peak (MiB) |
+| --- | ---: | ---: | ---: |
+| Histogram shifting | 2.42 | 0.25 | 46.6 |
+| Difference expansion | 102.82 | 34.05 | 52.7 |
+| Prediction-error expansion | 230.75 | 19.08 | 65.2 |
+| Pixel-value ordering | 142.64 | 2.94 | 101.3 |
+
+[Download all measured rates](performance.csv). These timings are hardware
+dependent. The following commands use the published wheel from the repository
+root in a fresh Python 3.12 environment.
+
+```sh
+python -m pip install "rdh[ssim]==0.1.0" numpy==2.5.5 pillow==13.0.0 scikit-image==0.26.0
+OPENBLAS_NUM_THREADS=1 python benchmarks/kodak.py kodak --jobs 4 --output kodak.csv
+OPENBLAS_NUM_THREADS=1 python benchmarks/performance.py > performance.csv
+```
+
 ## Published comparisons
 
 These comparisons use the grayscale 512 × 512 *Boat* image. The papers give the image
@@ -103,10 +180,10 @@ python benchmarks/literature.py boat.tif lena_gray_512.tif > comparison.csv
 
 ## Reproduce the results
 
-Use the source checkout containing this page. The original CSV records
-the development checkout's metadata version (0.0.1). Its algorithm code is from
-[commit 2e6207f](https://github.com/ReversibleDataHiding/rdh/commit/2e6207f).
-The older PyPI 0.0.1 package does not contain the full suite.
+The four-image CSV was regenerated with the published 0.1.0 wheel. The 81
+measured points and one zero-capacity row match the
+[archived development results](https://github.com/ReversibleDataHiding/rdh/blob/v0.1.0/docs/algorithms/results.csv).
+Run the scripts from a checkout containing this page.
 
 Download the original [USC-SIPI Boat TIFF](https://sipi.usc.edu/database/download.php?vol=misc&img=boat.512)
 as `boat.tif`. The script checks its SHA-256 before starting. We do not redistribute it.
@@ -117,7 +194,7 @@ The three other inputs are generated locally. Hills is the demo sample drawn by
 Run from the repository root in a Python 3.12 virtual environment.
 
 ```sh
-python -m pip install . numpy==2.5.5 pillow==13.0.0 matplotlib==3.11.2
+python -m pip install rdh==0.1.0 numpy==2.5.5 pillow==13.0.0 matplotlib==3.11.2
 python benchmarks/measure.py boat.tif --suite docs/algorithms/results.csv
 python benchmarks/plot.py
 ```
