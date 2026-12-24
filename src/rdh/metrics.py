@@ -5,15 +5,14 @@ from math import inf, log10
 import numpy as np
 from numpy.typing import NDArray
 
+from rdh.methods._base import _check_image
+
 Image = NDArray[np.uint8]
 
 
 def _check_pair(cover: Image, marked: Image) -> None:
-    for image in (cover, marked):
-        if not isinstance(image, np.ndarray) or image.dtype != np.uint8:
-            raise TypeError("images must be NumPy arrays of dtype uint8")
-        if image.ndim != 2 or image.size == 0:
-            raise ValueError("images must be 2-D grayscale and not empty")
+    _check_image(cover)
+    _check_image(marked)
     if cover.shape != marked.shape:
         raise ValueError(f"images differ in shape: {cover.shape} and {marked.shape}")
 
@@ -69,6 +68,5 @@ def bits_per_pixel(bits: int, image: Image) -> float:
 
     For a payload of bytes, pass ``8 * len(payload)``.
     """
-    if image.size == 0:
-        raise ValueError("image must contain at least one pixel")
+    _check_image(image)
     return bits / image.size
