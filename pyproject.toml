@@ -25,7 +25,8 @@ Repository = "https://github.com/ReversibleDataHiding/rdh"
 Issues = "https://github.com/ReversibleDataHiding/rdh/issues"
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "hypothesis>=6.100", "ruff>=0.6"]
+ssim = ["scikit-image>=0.22"]
+dev = ["rdh[ssim]", "pytest>=8", "hypothesis>=6.100", "ruff>=0.6"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/rdh"]

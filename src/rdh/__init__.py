@@ -2,7 +2,7 @@
 
 from importlib.metadata import version as _version
 
-from rdh import io
+from rdh import io, metrics
 from rdh.errors import CapacityError, ExtractionError, RDHError
 from rdh.methods import (
     DifferenceExpansion,
@@ -25,4 +25,5 @@ __all__ = [
     "ReversibleMethod",
     "__version__",
     "io",
+    "metrics",
 ]
