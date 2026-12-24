@@ -132,3 +132,20 @@ def test_missing_bit_is_rejected():
     _widen(marked, blocks, change)
     with pytest.raises(rdh.ExtractionError, match="not consistent"):
         METHOD.extract(marked)
+
+
+def test_map_cost_can_fall_at_a_lower_noise_limit():
+    from rdh.methods._pixel_value_ordering import _Encoder
+
+    image = np.full((96, 96), 100, np.uint8)
+    image[1::2, 1::2] = 101
+    image[40:] = np.random.default_rng(0).integers(0, 256, (56, 96), dtype=np.uint8)
+    encoder = _Encoder(image)
+    block = (2, 2)
+    smooth = encoder.layout(block, 1, exact=True)
+    all_blocks = encoder.layout(block, 255, exact=True)
+    assert smooth.room > all_blocks.room
+    method = rdh.PixelValueOrdering(block)
+    payload = bytes(method.capacity(image) // 8)
+    received, restored = method.extract(method.embed(image, payload))
+    assert received == payload and np.array_equal(restored, image)

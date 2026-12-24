@@ -25,3 +25,18 @@ def test_examples_run(page, tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     rdh.io.write("cover.png", natural(spread=3))
     exec("\n".join(examples(page)), {})
+
+
+@pytest.mark.skipif(not (ROOT / "docs/papers.json").exists(), reason="needs the site")
+def test_bibliography_links_to_existing_methods():
+    import json
+
+    entries = json.loads((ROOT / "docs/papers.json").read_text("utf-8"))
+    assert len({p["doi"].lower() for p in entries}) == len(entries)
+    for paper in entries:
+        assert paper["authors"] and paper["title"] and paper["year"]
+        assert re.fullmatch(r"10\.[0-9]+/[-.a-zA-Z0-9_]+", paper["doi"])
+        if slug := paper.get("implementation"):
+            assert (ROOT / f"docs/algorithms/{slug}.md").is_file()
+            module = slug.replace("-", "_")
+            assert (ROOT / f"src/rdh/methods/_{module}.py").is_file()

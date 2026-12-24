@@ -165,8 +165,10 @@ class PixelValueOrdering(ReversibleMethod):
 
     Args:
         block: height and width of the blocks, each from 2 to 5. By default, ``embed``
-            picks the size with the lowest expected distortion and ``capacity`` reports
-            the size that holds the most. ``extract`` reads the size from the image.
+            prefers low estimated distortion. ``capacity`` gives the net bit budget
+            for a layout selected at the maximum noise limit. It does not search
+            every threshold for a global optimum. ``extract`` reads the block
+            size from the image.
 
     Limits: at most two bits per block, so the capacity is low. Perfectly flat areas
     hold nothing, because their pixels do not differ, so artificial images may have no

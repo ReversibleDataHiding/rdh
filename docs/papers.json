@@ -1,0 +1,288 @@
+[
+  {
+    "title": "Reversible data embedding using a difference expansion",
+    "authors": [
+      "Jun Tian"
+    ],
+    "year": 2003,
+    "doi": "10.1109/tcsvt.2003.815962",
+    "topic": "Classical",
+    "method": "Difference expansion",
+    "note": "Expand horizontal differences. Compare pairing directions and map costs.",
+    "implementation": "difference-expansion"
+  },
+  {
+    "title": "Reversible data hiding",
+    "authors": [
+      "Zhicheng Ni",
+      "Yun-Qing Shi",
+      "N. Ansari",
+      "Wei Su"
+    ],
+    "year": 2006,
+    "doi": "10.1109/tcsvt.2006.869964",
+    "topic": "Classical",
+    "method": "Histogram shifting",
+    "note": "Shift histogram bins to free space. The library uses a single peak pair.",
+    "implementation": "histogram-shifting"
+  },
+  {
+    "title": "Expansion Embedding Techniques for Reversible Watermarking",
+    "authors": [
+      "Diljith M. Thodi",
+      "Jeffrey J. Rodriguez"
+    ],
+    "year": 2007,
+    "doi": "10.1109/tip.2006.891046",
+    "topic": "Prediction",
+    "method": "Prediction-error expansion",
+    "note": "Expand prediction errors and shift the tails. Header and map choices differ.",
+    "implementation": "prediction-error-expansion"
+  },
+  {
+    "title": "High-fidelity reversible data hiding scheme based on pixel-value-ordering and prediction-error expansion",
+    "authors": [
+      "Xiaolong Li",
+      "Jian Li",
+      "Bin Li",
+      "Bin Yang"
+    ],
+    "year": 2013,
+    "doi": "10.1016/j.sigpro.2012.07.025",
+    "topic": "Prediction",
+    "method": "Pixel-value ordering",
+    "note": "Predict block extrema from sorted neighbours. The library embeds its parameters.",
+    "implementation": "pixel-value-ordering"
+  },
+  {
+    "title": "Reversible Watermarking Algorithm Using Sorting and Prediction",
+    "authors": [
+      "V. Sachnev",
+      "Hyoung Joong Kim",
+      "Jeho Nam",
+      "S. Suresh",
+      "Yun Qing Shi"
+    ],
+    "year": 2009,
+    "doi": "10.1109/tcsvt.2009.2020257",
+    "topic": "Prediction",
+    "method": "Sorting and prediction",
+    "note": "Compare variance-based ordering with a causal predictor."
+  },
+  {
+    "title": "Prediction-error based reversible watermarking",
+    "authors": [
+      "D.M. Thodi",
+      "J.J. Rodriguez"
+    ],
+    "year": 2004,
+    "doi": "10.1109/icip.2004.1421361",
+    "topic": "Prediction",
+    "method": "Early prediction errors",
+    "note": "Trace the earlier predictor used in the historical PSNR comparison."
+  },
+  {
+    "title": "Efficient Reversible Watermarking Based on Adaptive Prediction-Error Expansion and Pixel Selection",
+    "authors": [
+      "Xiaolong Li",
+      "Bin Yang",
+      "Tieyong Zeng"
+    ],
+    "year": 2011,
+    "doi": "10.1109/tip.2011.2150233",
+    "topic": "Prediction",
+    "method": "Adaptive pixel selection",
+    "note": "Study how choosing pixels changes rate and distortion."
+  },
+  {
+    "title": "Reversible Watermark Using the Difference Expansion of a Generalized Integer Transform",
+    "authors": [
+      "A.M. Alattar"
+    ],
+    "year": 2004,
+    "doi": "10.1109/tip.2004.828418",
+    "topic": "Classical",
+    "method": "Generalized expansion",
+    "note": "Extend pairwise expansion to groups using an integer transform."
+  },
+  {
+    "title": "Reducing location map in prediction-based difference expansion for reversible image data embedding",
+    "authors": [
+      "Minglei Liu",
+      "Hock Soon Seah",
+      "Ce Zhu",
+      "Weisi Lin",
+      "Feng Tian"
+    ],
+    "year": 2012,
+    "doi": "10.1016/j.sigpro.2011.09.028",
+    "topic": "Prediction",
+    "method": "Location maps",
+    "note": "Study how the map needed for reversibility reduces useful capacity."
+  },
+  {
+    "title": "Invertible authentication watermark for JPEG images",
+    "authors": [
+      "J. Fridrich",
+      "M. Goljan",
+      "Rui Du"
+    ],
+    "year": 2001,
+    "doi": "10.1109/itcc.2001.918795",
+    "topic": "Watermarking",
+    "method": "JPEG authentication",
+    "note": "Explore authentication in the JPEG domain."
+  },
+  {
+    "title": "Lossless data embedding for all image formats",
+    "authors": [
+      "Jessica Fridrich",
+      "Miroslav Goljan",
+      "Rui Du"
+    ],
+    "year": 2002,
+    "doi": "10.1117/12.465317",
+    "topic": "Watermarking",
+    "method": "Lossless embedding",
+    "note": "Compare early techniques for different file formats."
+  },
+  {
+    "title": "Improved PVO-based reversible data hiding",
+    "authors": [
+      "Fei Peng",
+      "Xiaolong Li",
+      "Bin Yang"
+    ],
+    "year": 2014,
+    "doi": "10.1016/j.dsp.2013.11.002",
+    "topic": "Prediction",
+    "method": "Improved PVO",
+    "note": "Explore additional prediction cases after sorting a block."
+  },
+  {
+    "title": "Improved reversible data hiding based on PVO and adaptive pairwise embedding",
+    "authors": [
+      "Haorui Wu",
+      "Xiaolong Li",
+      "Yao Zhao",
+      "Rongrong Ni"
+    ],
+    "year": 2019,
+    "doi": "10.1007/s11554-019-00867-w",
+    "topic": "Prediction",
+    "method": "Adaptive pairwise embedding",
+    "note": "Find the published PVO comparison points in Tables 2 and 3."
+  },
+  {
+    "title": "A recent survey of reversible watermarking techniques",
+    "authors": [
+      "Asifullah Khan",
+      "Ayesha Siddiqa",
+      "Summuyya Munib",
+      "Sana Ambreen Malik"
+    ],
+    "year": 2014,
+    "doi": "10.1016/j.ins.2014.03.118",
+    "topic": "Watermarking",
+    "method": "Survey",
+    "note": "Find the historical prediction example in Figure 12."
+  },
+  {
+    "title": "Reversible Data Hiding in Encrypted Image",
+    "authors": [
+      "Xinpeng Zhang"
+    ],
+    "year": 2011,
+    "doi": "10.1109/lsp.2011.2114651",
+    "topic": "Encrypted images",
+    "method": "Encrypted images",
+    "note": "Distinguish an encrypted cover from a hidden plaintext payload."
+  },
+  {
+    "title": "Separable Reversible Data Hiding in Encrypted Image",
+    "authors": [
+      "Xinpeng Zhang"
+    ],
+    "year": 2012,
+    "doi": "10.1109/tifs.2011.2176120",
+    "topic": "Encrypted images",
+    "method": "Separable extraction",
+    "note": "Study separate access to the message and the original image."
+  },
+  {
+    "title": "Reversible Data Hiding in Encrypted Images by Reserving Room Before Encryption",
+    "authors": [
+      "Kede Ma",
+      "Weiming Zhang",
+      "Xianfeng Zhao",
+      "Nenghai Yu",
+      "Fenghua Li"
+    ],
+    "year": 2013,
+    "doi": "10.1109/tifs.2013.2248725",
+    "topic": "Encrypted images",
+    "method": "Reserving room",
+    "note": "Consider what happens when space is reserved before encryption."
+  },
+  {
+    "title": "Reversible watermarking scheme for medical images",
+    "authors": [
+      "Manoj Kumar",
+      "Himanshu Agarwal"
+    ],
+    "year": 2014,
+    "doi": "10.1109/icicict.2014.6781390",
+    "topic": "Medical images",
+    "method": "Medical watermarking",
+    "note": "Examine a domain where exact restoration matters."
+  },
+  {
+    "title": "CNN Prediction Based Reversible Data Hiding",
+    "authors": [
+      "Runwen Hu",
+      "Shijun Xiang"
+    ],
+    "year": 2021,
+    "doi": "10.1109/lsp.2021.3059202",
+    "topic": "Deep learning",
+    "method": "CNN prediction",
+    "note": "Compare learned and hand-designed predictors."
+  },
+  {
+    "title": "Reversible data hiding with dual pixel-value-ordering and minimum prediction error expansion",
+    "authors": [
+      "Md. Abdul Wahed",
+      "Hussain Nyeem"
+    ],
+    "year": 2022,
+    "doi": "10.1371/journal.pone.0271507",
+    "topic": "Prediction",
+    "method": "Dual PVO",
+    "note": "Study a second ordering pass and minimum prediction errors."
+  },
+  {
+    "title": "Improved reversible data hiding using histogram shifting method",
+    "authors": [
+      "Arun K Mohan",
+      "M R Saranya",
+      "K Anusudha"
+    ],
+    "year": 2015,
+    "doi": "10.1109/spices.2015.7091459",
+    "topic": "Classical",
+    "method": "Histogram variants",
+    "note": "Compare histogram shifting strategies."
+  },
+  {
+    "title": "Pixel-based pixel value ordering predictor for high-fidelity reversible data hiding",
+    "authors": [
+      "Xiaochao Qu",
+      "Hyoung Joong Kim"
+    ],
+    "year": 2015,
+    "doi": "10.1016/j.sigpro.2015.01.002",
+    "topic": "Prediction",
+    "method": "Pixel-based PVO",
+    "note": "Explore pixel-level ordering rather than fixed disjoint blocks."
+  }
+]

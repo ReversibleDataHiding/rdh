@@ -1,11 +1,14 @@
 # Reversible data hiding in Python
 
 `rdh` hides data inside a grayscale image and later gives back both the data and the
-**exact** original image, bit for bit. It provides tested implementations of classic
-methods, meant as baselines for research.
+**exact** original image, bit for bit. This open-source Python library gives researchers four
+classic methods with a shared interface for measuring capacity, comparing image
+quality and checking exact recovery.
 
 [Try the browser demo](demo/index.md){ .md-button .md-button--primary }
-[Quick start](quickstart.md){ .md-button }
+[View benchmarks](algorithms/benchmarks.md){ .md-button }
+
+[Quick start](quickstart.md) · [Research library](research.md) · [Contribute to rdh](contribute.md)
 
 ## Try histogram shifting
 

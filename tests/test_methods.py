@@ -83,3 +83,13 @@ def test_damaged_images_never_cause_other_errors(method, cover, changes):
         method.extract(marked)
     except rdh.ExtractionError:
         pass
+
+
+@every_method
+@pytest.mark.parametrize("width", [31, 64, 97])
+def test_saturation_across_reserved_rows(method, width):
+    image = np.full((80, width), 120, dtype=np.uint8)
+    image[::2, 1::2] += 1
+    image[1:5, ::3] = 255
+    image[1:5, 1::3] = 0
+    check_method(method, image)

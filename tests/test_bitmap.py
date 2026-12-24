@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
@@ -27,3 +28,11 @@ def test_structure_is_compressed():
     bitmap = np.zeros((256, 256), bool)
     bitmap[64:192, 64:192] = True
     assert _bitmap.encode(bitmap, np.ones_like(bitmap)).size < 256 * 256 / 25
+
+
+@pytest.mark.parametrize("size", [1, 8, 33, 97])
+def test_padding_alone_decodes_to_an_empty_map(size):
+    mask = np.ones((80, 97), dtype=bool)
+    mask[::2, 1::3] = False
+    bits = np.zeros(size, dtype=np.uint8)
+    assert not _bitmap.decode(bits, mask).any()
